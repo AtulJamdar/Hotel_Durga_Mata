@@ -1,0 +1,1269 @@
+/* ==========================================================================
+   Design Tokens & CSS Custom Properties
+   ========================================================================== */
+:root {
+    --red: #C0392B;         /* Primary brand color */
+    --red-dark: #96281B;    /* Hover state for primary buttons */
+    --saffron: #E67E22;     /* Accent/highlight color */
+    --cream: #FFF8F0;       /* Page background color */
+    --dark: #1A1A1A;        /* Dark text/headings */
+    --text: #444444;        /* Body text color */
+    --white: #FFFFFF;       /* Pure white for alternating sections */
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    --radius: 8px;
+}
+
+/* ==========================================================================
+   Base Reset & Global Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Reusable Utilities
+   ========================================================================== */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.section-title {
+    position: relative;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--red);
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 12px;
+}
+
+/* Saffron underline beneath section titles */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--saffron);
+    border-radius: var(--radius);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--red);
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--red-dark);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-whatsapp {
+    background-color: #25D366;
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe57;
+}
+
+.btn-whatsapp:active {
+    transform: scale(0.98);
+}
+
+/* Badges */
+.badge-unlimited {
+    display: inline-block;
+    background-color: var(--saffron);
+    color: var(--white);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Section Spacing & Alternating Backgrounds
+   ========================================================================== */
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 0;
+}
+
+#hero,
+#menu,
+#contact {
+    background-color: var(--cream);
+}
+
+#about,
+#gallery {
+    background-color: var(--white);
+}
+
+#reviews {
+    background-color: #FEF9F0;
+}
+
+#navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--red);
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#navbar.scrolled {
+    background-color: rgba(192, 57, 43, 0.96);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.nav-container {
+    width: 100%;
+}
+
+.nav-container .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.nav-logo {
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.02);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--saffron);
+}
+
+.nav-links a.active {
+    border-bottom: 2px solid var(--saffron);
+    color: var(--saffron);
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    width: 28px;
+    height: 20px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+}
+
+.hamburger-line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#navbar.nav-open .hamburger-line:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+}
+
+#navbar.nav-open .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+#navbar.nav-open .hamburger-line:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+}
+
+/* Mobile responsive menu */
+@media (max-width: 767.98px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background-color: var(--red);
+        padding: 0 20px;
+        gap: 0;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0);
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                    opacity 0.3s ease, 
+                    padding 0.4s ease, 
+                    border-color 0.3s ease;
+    }
+
+    .nav-links li {
+        width: 100%;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 10px 0;
+        font-size: 1.1rem;
+        border-bottom: none;
+    }
+
+    .nav-links a.active {
+        border-bottom: none;
+        color: var(--saffron);
+        font-weight: 700;
+    }
+
+    #navbar.nav-open .nav-links {
+        max-height: 380px;
+        opacity: 1;
+        visibility: visible;
+        padding: 20px;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    #navbar.nav-open .nav-links li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    #navbar.nav-open .nav-links li:nth-child(1) { transition-delay: 0.05s; }
+    #navbar.nav-open .nav-links li:nth-child(2) { transition-delay: 0.1s; }
+    #navbar.nav-open .nav-links li:nth-child(3) { transition-delay: 0.15s; }
+    #navbar.nav-open .nav-links li:nth-child(4) { transition-delay: 0.2s; }
+    #navbar.nav-open .nav-links li:nth-child(5) { transition-delay: 0.25s; }
+    #navbar.nav-open .nav-links li:nth-child(6) { transition-delay: 0.3s; }
+}
+
+/* ==========================================================================
+   Hero Section Styles
+   ========================================================================== */
+#hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    padding: 100px 0;
+    overflow: hidden;
+    background-color: var(--dark); /* Fallback background */
+}
+
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(123, 36, 28, 0.7) 0%, rgba(26, 26, 26, 0.85) 100%);
+    z-index: 2;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-content {
+    max-width: 800px;
+    width: 100%;
+}
+
+.hero-eyebrow {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    opacity: 0.9;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-subheading {
+    font-size: 1.15rem;
+    opacity: 0.9;
+    margin-bottom: 1.8rem;
+    font-weight: 400;
+    max-width: 650px;
+}
+
+.hero-rating {
+    background: rgba(255, 255, 255, 0.15);
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-price {
+    font-size: 1.15rem;
+    opacity: 0.85;
+    margin-bottom: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Hero Mobile Adaptations */
+@media (max-width: 767.98px) {
+    #hero {
+        text-align: center;
+        padding: 60px 0;
+    }
+    
+    .hero-content {
+        margin: 0 auto;
+    }
+    
+    .hero-ctas {
+        justify-content: center;
+    }
+    
+    .hero-subheading {
+        font-size: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .hero-rating {
+        margin-left: auto;
+        margin-right: auto;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+    }
+    
+    .hero-price {
+        font-size: 1rem;
+        margin-bottom: 1.8rem;
+    }
+}
+
+/* ==========================================================================
+   Menu Section Styles
+   ========================================================================== */
+.menu-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    justify-content: center;
+}
+
+.tab-btn {
+    background-color: var(--white);
+    border: 2px solid var(--red);
+    color: var(--red);
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background-color: var(--red);
+    color: var(--white);
+    box-shadow: 0 4px 8px rgba(192, 57, 43, 0.2);
+}
+
+.menu-panel {
+    display: none;
+}
+
+.menu-panel.active {
+    display: block;
+    animation: menuFadeIn 0.4s ease;
+}
+
+@keyframes menuFadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: 15px 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-item-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.menu-item-name {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 1.05rem;
+}
+
+.menu-item-marathi {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-style: italic;
+}
+
+.menu-item-price {
+    font-weight: 700;
+    color: var(--red);
+    font-size: 1.25rem;
+    white-space: nowrap;
+}
+
+/* Subcategory styling for À la Carte */
+.menu-subcategory {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.menu-subcategory-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--red);
+    display: inline-block;
+}
+
+@media (max-width: 767.98px) {
+    .menu-grid {
+        padding: 10px 15px;
+    }
+    
+    .tab-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+    
+    .menu-item-name {
+        font-size: 0.95rem;
+    }
+    
+    .menu-item-price {
+        font-size: 1.15rem;
+    }
+}
+
+/* ==========================================================================
+   About Section Styles
+   ========================================================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.about-text h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1.2rem;
+    line-height: 1.3;
+}
+
+.about-text p {
+    margin-bottom: 1.8rem;
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.about-hours {
+    background-color: var(--cream);
+    border-left: 4px solid var(--red);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+}
+
+.about-hours h4 {
+    font-size: 1.1rem;
+    color: var(--red);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.about-hours ul {
+    list-style: none;
+}
+
+.about-hours li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--dark);
+}
+
+.about-hours li:last-child {
+    margin-bottom: 0;
+}
+
+.about-usps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.usp-card {
+    background-color: var(--cream);
+    padding: 24px 16px;
+    text-align: center;
+    border-radius: var(--radius);
+    border-top: 3px solid var(--saffron);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.usp-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.usp-emoji {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.usp-text {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Gallery Section Styles
+   ========================================================================== */
+.section-subtext {
+    text-align: center;
+    color: var(--text);
+    margin-top: -1.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+    opacity: 0.85;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.gallery-card {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--red) 0%, var(--saffron) 100%);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    cursor: pointer;
+    padding: 15px;
+}
+
+.gallery-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-emoji {
+    font-size: 3.2rem;
+    transition: transform 0.3s ease;
+}
+
+.gallery-card:hover .gallery-emoji {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.gallery-caption {
+    color: var(--white);
+    font-weight: 600;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* About & Gallery Mobile Adaptations */
+@media (max-width: 767.98px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    
+    .about-text h3 {
+        font-size: 1.25rem;
+    }
+    
+    .about-hours {
+        padding: 16px;
+    }
+    
+    .about-usps {
+        gap: 12px;
+    }
+    
+    .usp-card {
+        padding: 18px 10px;
+    }
+    
+    .usp-emoji {
+        font-size: 1.8rem;
+    }
+    
+    .usp-text {
+        font-size: 0.85rem;
+    }
+    
+    .section-subtext {
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .gallery-emoji {
+        font-size: 2.5rem;
+    }
+    
+    .gallery-caption {
+        font-size: 0.85rem;
+        margin-top: 6px;
+    }
+}
+
+/* ==========================================================================
+   Reviews Section Styles
+   ========================================================================== */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.review-card {
+    background-color: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--saffron);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+}
+
+.review-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4px;
+}
+
+.reviewer-name {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 1.05rem;
+}
+
+.reviewer-meta {
+    font-size: 0.8rem;
+    color: #888888;
+}
+
+.review-stars {
+    color: #F4C430;
+    font-size: 1.1rem;
+    margin: 8px 0;
+    letter-spacing: 2px;
+}
+
+.review-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 12px;
+    flex-grow: 1;
+}
+
+.review-date {
+    font-size: 0.8rem;
+    color: #888888;
+    display: block;
+}
+
+/* ==========================================================================
+   Contact Section Styles
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.contact-info h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.phone-link {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.phone-link:hover {
+    color: var(--red-dark);
+}
+
+.address-text {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.instagram-link {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.instagram-link:hover {
+    color: var(--red-dark);
+}
+
+.whatsapp-cta-item {
+    margin-top: 20px;
+}
+
+.contact-map iframe {
+    box-shadow: var(--shadow);
+    display: block;
+    width: 100%;
+}
+
+/* Reviews & Contact Mobile Adaptations */
+@media (max-width: 767.98px) {
+    .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    
+    .contact-info h3 {
+        font-size: 1.25rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .phone-link {
+        font-size: 1.1rem;
+    }
+}
+
+/* ==========================================================================
+   Footer Styles
+   ========================================================================== */
+#footer {
+    background-color: var(--dark);
+    color: #cccccc;
+    font-family: inherit;
+}
+
+.footer-top {
+    padding: 40px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo {
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.footer-tagline {
+    color: #aaaaaa;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+.footer-address {
+    font-size: 0.85rem;
+    color: #888888;
+    line-height: 1.4;
+}
+
+.footer-col h4 {
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.footer-links,
+.footer-contact {
+    list-style: none;
+}
+
+.footer-links a {
+    color: #cccccc;
+    text-decoration: none;
+    line-height: 2;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--saffron);
+}
+
+.footer-contact li {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.footer-contact a {
+    color: #cccccc;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.footer-contact a:hover {
+    color: var(--saffron);
+}
+
+.footer-bottom {
+    border-top: 1px solid #333333;
+    padding: 16px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888888;
+}
+
+/* ==========================================================================
+   Floating WhatsApp Button Styles
+   ========================================================================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    width: 58px;
+    height: 58px;
+    background-color: #25D366;
+    border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #1ebe57;
+}
+
+.whatsapp-float svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--white);
+}
+
+/* Tooltip */
+.whatsapp-tooltip {
+    position: absolute;
+    right: 70px;
+    background-color: var(--dark);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.whatsapp-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -6px;
+    transform: translateY(-50%);
+    border-width: 6px 0 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent transparent var(--dark);
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Footer & Float Mobile Adaptations */
+@media (max-width: 767.98px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 30px 0;
+    }
+    
+    .whatsapp-float {
+        bottom: 16px;
+        right: 16px;
+        width: 50px;
+        height: 50px;
+    }
+    
+    .whatsapp-float svg {
+        width: 26px;
+        height: 26px;
+    }
+    
+    .whatsapp-tooltip {
+        display: none; /* Hide tooltip on touch screens */
+    }
+}
+
+/* ==========================================================================
+   SVG Icons & Vector Graphic Styles
+   ========================================================================== */
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.inline-icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+    margin-top: -2px;
+}
+
+/* Stars Rating */
+.review-stars,
+.stars-rating {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.inline-stars {
+    display: inline-flex;
+    margin-right: 8px;
+}
+
+.star-icon {
+    width: 18px;
+    height: 18px;
+    fill: #e0e0e0;
+    transition: fill 0.2s ease;
+}
+
+.star-icon.filled {
+    fill: #F4C430;
+}
+
+/* USP Icon Wrapper */
+.usp-icon-wrapper {
+    background-color: rgba(230, 126, 34, 0.1);
+    color: var(--saffron);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px auto;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.usp-card:hover .usp-icon-wrapper {
+    background-color: var(--saffron);
+    color: var(--white);
+    transform: scale(1.08);
+}
+
+.usp-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* Gallery Icon Wrapper */
+.gallery-icon-wrapper {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-card:hover .gallery-icon-wrapper {
+    background-color: var(--white);
+    color: var(--red);
+    transform: scale(1.1);
+}
+
+.gallery-svg {
+    width: 36px;
+    height: 36px;
+    stroke: currentColor;
+    fill: none;
+}
+
+/* Contact Section SVG Icons */
+.contact-icon svg,
+.contact-svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--red);
+    vertical-align: middle;
+    fill: none;
+}
+
+
+
+
+
+
+
